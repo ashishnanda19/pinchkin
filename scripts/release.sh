@@ -64,6 +64,7 @@ echo "PASS https://github.com/$REPO/releases/tag/v$version"
 
 # 4. Homebrew.
 git clone -q "https://github.com/$TAP.git" $work/tap
+git -C $work/tap config credential.https://github.com.helper '!gh auth git-credential'
 sed -i '' -E "s/^  version \".*\"/  version \"$version\"/; s/^  sha256 \".*\"/  sha256 \"$sha\"/" $work/tap/Casks/pinchkin.rb
 if [[ -n "$(git -C $work/tap status --porcelain)" ]]; then
   git -C $work/tap -c user.name="$(git config user.name)" -c user.email="$(git config user.email)" commit -qam "Pinchkin $version"

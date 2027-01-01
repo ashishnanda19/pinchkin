@@ -6,8 +6,9 @@
 import { randomUUID } from 'node:crypto';
 
 /** All of them are free for a Google project without billing, which also means that they can never cost anything. The next
- *  one is asked when the one before is overloaded or used up for the day. */
-const MODELS = ['gemini-helium', 'gemini-4-hydrogen', 'gemini-3.8-flash'];
+ *  one is asked when the one before is overloaded, too slow or used up for the day. The strongest comes first. The light ones
+ *  at the end have room when the others do not. */
+const MODELS = ['gemini-helium', 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
 export const LONGEST = 150_000;
 
 const text = { type: 'string' };
@@ -49,7 +50,7 @@ export function question({ title, body, files }, mark = randomUUID()) {
 
 async function ask(model, content, key, send) {
   const answer = await send(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-    method: 'POST', signal: AbortSignal.timeout(170_000),
+    method: 'POST', signal: AbortSignal.timeout(90_000),
     headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: SYSTEM }] }, contents: [{ role: 'user', parts: [{ text: content }] }],
@@ -58,11 +59,11 @@ async function ask(model, content, key, send) {
   });
   if (!answer.ok) {
     const { error } = await answer.json().catch(() => ({}));
-    throw Object.assign(new Error(`${model} answered ${answer.status} ${error?.status ?? ''}`), { busy: answer.status === 429 || answer.status >= 500 });
+    throw Object.assign(new Error(`answered ${answer.status} ${error?.status ?? ''}`), { busy: answer.status === 429 || answer.status >= 500 });
   }
   const { candidates, promptFeedback, usageMetadata: used = {} } = await answer.json(), [candidate] = candidates ?? [];
   console.log(`Read by ${model}: ${used.promptTokenCount ?? 0} tokens in, ${(used.candidatesTokenCount ?? 0) + (used.thoughtsTokenCount ?? 0)} out`);
-  if (candidate?.finishReason !== 'STOP') throw new Error(`${model} stopped with ${candidate?.finishReason ?? promptFeedback?.blockReason ?? 'nothing'}`);
+  if (candidate?.finishReason !== 'STOP') throw new Error(`stopped with ${candidate?.finishReason ?? promptFeedback?.blockReason ?? 'nothing'}`);
   return check(JSON.parse((candidate.content?.parts ?? []).filter(part => !part.thought).map(part => part.text ?? '').join('')));
 }
 
@@ -79,8 +80,8 @@ export async function read(change, key, { send = fetch } = {}) {
   const content = question(change);
   for (const model of MODELS) {
     try { return await ask(model, content, key, send); } catch (error) {
-      if (!error.busy || model === MODELS.at(-1)) throw error;
-      console.log(error.message);
+      console.log(`${model}: ${error.message}`);
+      if (!(error.busy || error.name === 'TimeoutError') || model === MODELS.at(-1)) throw error;
     }
   }
 }

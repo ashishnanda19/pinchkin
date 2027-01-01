@@ -40,9 +40,15 @@ test('asks the next model only when one is busy', async () => {
     await assert.rejects(read(change, 'k', { send }));
     assert.equal(sent.length, 1);
   }
-  const busy = service([429, {}], [429, {}], [429, {}]);
+  const busy = service([429, {}], [429, {}], [429, {}], [429, {}]);
   await assert.rejects(read(change, 'k', { send: busy.send }));
-  assert.equal(busy.sent.length, 3);
+  assert.equal(new Set(busy.sent.map(model)).size, 4);
+
+  const { sent, send } = service(good);
+  let late = true;
+  const slow = (...request) => { if (late) { late = false; throw new DOMException('too slow', 'TimeoutError'); } return send(...request); };
+  assert.deepEqual((await read(change, 'k', { send: slow })).findings, []);
+  assert.equal(sent.length, 1);
 });
 
 test('checks the form of the answer', () => {

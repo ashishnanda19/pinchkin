@@ -83,7 +83,7 @@ If you connected a coding agent under Approvals, press **Disconnect** there firs
 
 **And also:** your calendar and battery, a wave of light when AirDrop brings something, notifications at the notch, and approvals for Claude Code, Codex and Antigravity without leaving what you do.
 
-<div align="center"><img src="docs/images/airdrop.jpg" alt="A wave of light runs over the screen while a picture arrives by AirDrop" width="700"></div>
+<div align="center"><img src="docs/images/airdrop.gif" alt="A wave of light runs over the screen while a picture arrives by AirDrop, then the picture lies in the tray" width="700"></div>
 
 ### Claude and ChatGPT, and what they cost
 

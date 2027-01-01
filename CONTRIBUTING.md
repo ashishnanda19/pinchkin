@@ -40,7 +40,16 @@ macOS ties permissions to the signature of an app. `scripts/sign.sh --create` ma
 3. Run `scripts/test.sh`.
 4. Open the pull request and fill in the form.
 
-Nobody can push to `main` directly. Every pull request needs passing tests and the approval of the maintainer.
+A pull request reaches `main` when the tests pass, the bot agrees, and the maintainer approves it.
+
+### The bot
+A bot reads every pull request and leaves one comment. It never runs your code. There are three answers:
+
+- **Nothing unusual:** the tests and the maintainer come next.
+- **The maintainer has to look first:** the change touches something sensitive, such as the build, the updates, a new server, another program or the deletion of files. That is often fine, and you do not have to do anything.
+- **Something has to change:** it found a key or password, invisible characters, a finished program or archive, or a link out of the repository.
+
+It works by [fixed rules](.github/bot/rules.mjs), so it is sometimes wrong. Say so in a comment, and the maintainer decides.
 
 ## House rules for the code
 - **Original work only.** Do not copy code, pictures or sounds from other apps.

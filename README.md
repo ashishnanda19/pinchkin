@@ -114,7 +114,7 @@ Ideas, bug reports, design and code are welcome, from a first pull request to a 
 - [CONTRIBUTING.md](CONTRIBUTING.md) to build, test and send a change
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how it is made, and the traps we already fell into
 
-Every contribution comes as a pull request, and needs passing tests and the maintainer's approval before it reaches `main`.
+Every contribution comes as a pull request, and needs passing tests, the yes of [our bot](CONTRIBUTING.md#the-bot) and the maintainer's approval before it reaches `main`.
 
 ## Licence and thanks
 

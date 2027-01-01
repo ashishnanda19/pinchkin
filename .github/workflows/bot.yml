@@ -1,0 +1,29 @@
+name: bot
+# Reads every pull request, see .github/bot. "pull_request_target" takes this file and the bot from main, so a pull request
+# cannot change its own judge. That is only safe as long as nothing of the pull request is checked out or run here.
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited, ready_for_review, labeled]
+permissions:
+  contents: read
+  pull-requests: write
+  statuses: write
+concurrency:
+  group: bot-${{ github.event.pull_request.number }}
+jobs:
+  read:
+    name: read the change
+    if: github.event.action != 'labeled' || github.event.label.name == 'bot-ok'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: The bot, from main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          sparse-checkout: .github/bot
+          persist-credentials: false
+      - run: node .github/bot/bot.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

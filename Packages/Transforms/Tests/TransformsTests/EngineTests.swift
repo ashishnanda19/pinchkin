@@ -257,18 +257,32 @@ private func colour(_ url: URL, _ x: Int, _ y: Int) -> [Int] {
         #expect(try made(small[0]).lastPathComponent == "Clip small.mp4")
     }
 
-    @Test func readsTextAndCodes() async throws {
-        let bench = try Bench(), written = Bench.image(900, 300, clear: true) {
+    private static var sign: CGImage {
+        Bench.image(900, 300, clear: true) {
             $0.setFillColor(CGColor(gray: 1, alpha: 1)); $0.fill(CGRect(x: 0, y: 0, width: 900, height: 300))
             let line = CTLineCreateWithAttributedString(NSAttributedString(string: "Platform nine", attributes: [.init(kCTFontAttributeName as String): CTFontCreateWithName("Helvetica" as CFString, 90, nil), .init(kCTForegroundColorAttributeName as String): CGColor(gray: 0, alpha: 1)]))
             $0.textPosition = CGPoint(x: 60, y: 110)
             CTLineDraw(line, $0)
         }
-        #expect(try await PictureReader.text(in: try bench.picture("Sign.png", written, .png).url) == "Platform nine")
+    }
+
+    /// Recognising text fails with "unknownError" on the virtual Macs of GitHub, so it is only tested on real ones.
+    private static var isVirtual: Bool {
+        var found: Int32 = 0, size = MemoryLayout<Int32>.size
+        return sysctlbyname("kern.hv_vmm_present", &found, &size, nil, 0) == 0 && found != 0
+    }
+
+    @Test(.disabled(if: isVirtual, "Vision cannot read text on a virtual Mac")) func readsText() async throws {
+        let bench = try Bench()
+        #expect(try await PictureReader.text(in: try bench.picture("Sign.png", Self.sign, .png).url) == "Platform nine")
+    }
+
+    @Test func readsCodes() async throws {
+        let bench = try Bench()
         let filter = try #require(CIFilter(name: "CIQRCodeGenerator", parameters: ["inputMessage": Data("https://example.com/ticket".utf8)]))
         let code = try #require(CIContext().createCGImage(filter.outputImage!.transformed(by: .init(scaleX: 12, y: 12)), from: filter.outputImage!.extent.applying(.init(scaleX: 12, y: 12))))
         let page = Bench.image(600, 600, clear: true) { $0.setFillColor(CGColor(gray: 1, alpha: 1)); $0.fill(CGRect(x: 0, y: 0, width: 600, height: 600)); $0.draw(code, in: CGRect(x: 100, y: 100, width: 400, height: 400)) }
         #expect(try await PictureReader.code(in: try bench.picture("Code.png", page, .png).url) == "https://example.com/ticket")
-        #expect(try await PictureReader.code(in: try bench.picture("None.png", written, .png).url) == nil)
+        #expect(try await PictureReader.code(in: try bench.picture("None.png", Self.sign, .png).url) == nil)
     }
 }

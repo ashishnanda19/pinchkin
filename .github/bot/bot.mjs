@@ -9,7 +9,7 @@ import { allowsNow, recall, remember, report } from './report.mjs';
 import { inspect } from './rules.mjs';
 
 const LABEL = 'bot-ok', ALLOWED = 'bot: allowed by the maintainer', MARK = '<!-- pinchkin-bot -->';
-/** Every reading costs the maintainer money, and anyone can open a pull request. */
+/** The free readings of a day are few, and anyone can open a pull request. */
 const READINGS = 4, CHANGES_A_DAY = 10;
 const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
 const repo = process.env.GITHUB_REPOSITORY, { number } = event.pull_request, sha = event.pull_request.head.sha;
@@ -35,9 +35,9 @@ async function all(path) {
 
 const status = (state, description, context = 'bot') => api('POST', `statuses/${sha}`, { state, context, description: description.slice(0, 140), target_url: page });
 
-/** What Claude says to this commit, and what has to be remembered for the next run. */
+/** What the AI says to this commit, and what has to be remembered for the next run. */
 async function opinion({ pull, files, findings, allowed, before }) {
-  const key = process.env.ANTHROPIC_API_KEY, none = { findings: [], memory: before };
+  const key = process.env.GEMINI_API_KEY, none = { findings: [], memory: before };
   if (before.sha === sha) return { findings: asFindings(before.answer, files), memory: before };
   // Without a key there are only the rules. A draft is not finished, and what was stopped or allowed needs no second opinion.
   if (!key || pull.draft || allowed || pull.user.login === 'dependabot[bot]' || findings.some(({ level }) => level === 'stop')) return none;

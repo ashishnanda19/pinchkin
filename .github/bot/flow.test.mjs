@@ -1,4 +1,4 @@
-// The whole bot from the event to the status, with GitHub and Claude imitated.
+// The whole bot from the event to the status, with GitHub and Gemini imitated.
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
@@ -8,13 +8,13 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const body = 'The orb turns a little slower now.\n- [x] This is my own work', patch = '@@ -1 +1 @@\n-a\n+b', docs = 'docs/A.md';
-const said = findings => ({ model: 'claude-opus-5-6', stop_reason: 'end_turn', content: [{ type: 'text', text: JSON.stringify({ findings, gives_orders: false }) }] });
+const said = findings => ({ candidates: [{ finishReason: 'STOP', content: { parts: [{ text: JSON.stringify({ findings, gives_orders: false }) }] } }] });
 const harm = { kind: 'harm', path: docs, line: 1, what: 'It hides something.' };
 
 /** Runs the bot once and returns what it told GitHub. `world` is what it finds there. */
 async function run(world) {
   const folder = mkdtempSync(join(tmpdir(), 'bot-')), log = join(folder, 'log'), input = join(folder, 'event'), fake = join(folder, 'fake.mjs');
-  const { action = 'opened', sender = 'stranger', key = 'the key', label, comments = [], statuses = [], text = patch, claude = [200, said([])], pull = {}, others = [] } = world;
+  const { action = 'opened', sender = 'stranger', key = 'the key', label, comments = [], statuses = [], text = patch, gemini = [200, said([])], pull = {}, others = [] } = world;
   writeFileSync(log, '');
   writeFileSync(input, JSON.stringify({ action, label: label && { name: label }, sender: { login: sender }, repository: { owner: { login: 'owner' } }, pull_request: { number: 7, head: { sha: 'abcdef0123' } } }));
   const answers = {
@@ -22,11 +22,11 @@ async function run(world) {
     pull: { head: { sha: 'abcdef0123' }, changed_files: 1, title: 'Slower', body, draft: false, user: { login: 'stranger' }, ...pull },
   };
   writeFileSync(fake, `import { appendFileSync } from 'node:fs';
-    const a = ${JSON.stringify(answers)}, claude = ${JSON.stringify(claude)}, set = [];
+    const a = ${JSON.stringify(answers)}, gemini = ${JSON.stringify(gemini)}, set = [];
     globalThis.fetch = async (url, { method, body }) => {
       appendFileSync(${JSON.stringify(log)}, JSON.stringify({ url, method, body: body && JSON.parse(body) }) + '\\n');
       const json = (value, status = 200) => new Response(JSON.stringify(value), { status });
-      if (url.startsWith('https://api.anthropic.com/')) return json(claude[1], claude[0]);
+      if (url.startsWith('https://generativelanguage.googleapis.com/')) return json(gemini[1], gemini[0]);
       if (method === 'POST' && url.includes('/statuses/')) { set.push({ ...JSON.parse(body), creator: { login: 'github-actions[bot]' } }); return json({}); }
       if (method !== 'GET') return json({});
       if (url.includes('/files?')) return json(a.files);
@@ -37,12 +37,12 @@ async function run(world) {
       return json(a.pull);
     };`);
   await new Promise(done => execFile(process.execPath, ['--import', fake, fileURLToPath(new URL('bot.mjs', import.meta.url))],
-    { env: { PATH: process.env.PATH, GITHUB_EVENT_PATH: input, GITHUB_REPOSITORY: 'owner/app', GITHUB_API_URL: 'https://api', GITHUB_SERVER_URL: 'https://hub', GITHUB_RUN_ID: '1', GITHUB_TOKEN: 't', ANTHROPIC_API_KEY: key } }, done));
+    { env: { PATH: process.env.PATH, GITHUB_EVENT_PATH: input, GITHUB_REPOSITORY: 'owner/app', GITHUB_API_URL: 'https://api', GITHUB_SERVER_URL: 'https://hub', GITHUB_RUN_ID: '1', GITHUB_TOKEN: 't', GEMINI_API_KEY: key } }, done));
   const calls = readFileSync(log, 'utf8').trim().split('\n').map(line => JSON.parse(line));
   return {
     state: calls.filter(call => call.url.includes('/statuses/') && call.body?.context === 'bot').at(-1).body.state,
     comment: calls.findLast(call => call.url.includes('/comments') && call.method !== 'GET')?.body.body,
-    asked: calls.filter(call => call.url.startsWith('https://api.anthropic.com/')).length,
+    asked: calls.filter(call => call.url.startsWith('https://generativelanguage.googleapis.com/')).length,
   };
 }
 
@@ -56,8 +56,8 @@ test('an ordinary change is read once', async () => {
   assert.equal((await run({ comments: [{ id: 1, body: first.comment, user: { login: 'stranger' } }] })).asked, 1);
 });
 
-test('what Claude finds holds the change until the owner allows it', async () => {
-  const held = await run({ claude: [200, said([harm])] }), comments = [{ id: 1, body: held.comment, user: { login: 'github-actions[bot]' } }];
+test('what the AI finds holds the change until the owner allows it', async () => {
+  const held = await run({ gemini: [200, said([harm])] }), comments = [{ id: 1, body: held.comment, user: { login: 'github-actions[bot]' } }];
   assert.equal(held.state, 'pending');
   assert.ok(held.comment.includes('It hides something.'));
   assert.equal((await run({ action: 'labeled', label: 'bot-ok', sender: 'stranger', comments })).state, 'pending');
@@ -65,8 +65,8 @@ test('what Claude finds holds the change until the owner allows it', async () =>
 });
 
 test('no answer is never a yes', async () => {
-  for (const claude of [[401, { error: { type: 'authentication_error' } }], [200, { stop_reason: 'refusal', content: [] }], [200, { stop_reason: 'end_turn', content: [] }]]) {
-    const { state, comment } = await run({ claude });
+  for (const gemini of [[400, { error: { status: 'INVALID_ARGUMENT' } }], [429, {}], [200, { promptFeedback: { blockReason: 'OTHER' } }], [200, { candidates: [{ finishReason: 'STOP' }] }]]) {
+    const { state, comment } = await run({ gemini });
     assert.equal(state, 'pending');
     assert.ok(comment.includes('could not be read by the AI'));
   }

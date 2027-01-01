@@ -53,6 +53,6 @@ export function report(findings, { allowed, read = false, sha, label, rules }) {
   if (!stop.length && !look.length) parts.push('**Nothing unusual found.** Thank you for the pull request! The tests and the maintainer come next.');
   if (mistakes.length) parts.push('**Possible mistakes.** An AI noticed these and can be wrong, so please check them:', list(mistakes));
   if (notes.length) parts.push('**Would help:**\n' + notes.map(({ what }) => `- ${what}`).join('\n'));
-  parts.push(`<sub>I read every change by [fixed rules](${rules})${read ? ', and Claude has read this one too. It can be wrong' : ''}. I never run it. Maintainer: the label \`${label}\` allows what I hold back, for the newest commit only.</sub>`);
+  parts.push(`<sub>I read every change by [fixed rules](${rules})${read ? ', and Gemini has read this one too. It can be wrong' : ''}. I never run it. Maintainer: the label \`${label}\` allows what I hold back, for the newest commit only.</sub>`);
   return { state, description, comment: `### Pinchkin bot\n\n${parts.join('\n\n')}` };
 }

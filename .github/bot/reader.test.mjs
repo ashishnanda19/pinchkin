@@ -5,7 +5,7 @@ import { plain, recall, remember, report } from './report.mjs';
 
 const files = [{ filename: 'App/A.swift', status: 'modified', patch: '@@ -1 +1 @@\n-a\n+b' }], change = { title: 'A change', body: 'Why', files };
 const finding = (kind, more) => ({ kind, path: 'App/A.swift', line: 3, what: 'It sends the clipboard away.', ...more });
-const message = (answer, more) => ({ model: 'claude-opus-5-6', stop_reason: 'end_turn', usage: { input_tokens: 1000, output_tokens: 100 }, content: [{ type: 'thinking', thinking: '' }, { type: 'text', text: JSON.stringify(answer) }], ...more });
+const message = (answer, more) => ({ usageMetadata: { promptTokenCount: 1000, candidatesTokenCount: 100 }, candidates: [{ finishReason: 'STOP', content: { parts: [{ text: 'Let me think', thought: true }, { text: JSON.stringify(answer) }] }, ...more }] });
 /** Answers one after the other, and keeps what was sent. */
 function service(...answers) {
   const sent = [];
@@ -16,7 +16,7 @@ test('asks once and gets the findings', async () => {
   const { sent, send } = service([200, message({ findings: [finding('harm')], gives_orders: false })]);
   assert.deepEqual((await read(change, 'the key', { send })).findings, [finding('harm')]);
   assert.equal(sent.length, 1);
-  assert.equal(sent[0].headers['x-api-key'], 'the key');
+  assert.equal(sent[0].headers['x-goog-api-key'], 'the key');
   assert.ok(!JSON.stringify(sent[0].body).includes('the key'));
   assert.equal(sent[0].body.tools, undefined);
 });
@@ -27,18 +27,22 @@ test('the change cannot end its own frame', () => {
   assert.notEqual(mark, /[0-9a-f-]{36}/.exec(question(change))[0]);
 });
 
-test('tries again only when it can help', async () => {
-  const good = [200, message({ findings: [], gives_orders: false })];
-  for (const first of [[529, {}], [429, {}], [200, message({}, { stop_reason: 'schema_enforcement_failed', content: [] })]]) {
+test('asks the next model only when one is busy', async () => {
+  const good = [200, message({ findings: [], gives_orders: false })], model = ({ url }) => /models\/(.+):/.exec(url)[1];
+  for (const first of [[503, {}], [429, {}]]) {
     const { sent, send } = service(first, good);
-    await read(change, 'k', { send, pause: 0 });
+    await read(change, 'k', { send });
     assert.equal(sent.length, 2);
+    assert.notEqual(model(sent[0]), model(sent[1]));
   }
-  for (const first of [[401, { error: { type: 'authentication_error' } }], [200, message({}, { stop_reason: 'refusal' })], [200, message({}, { stop_reason: 'max_tokens' })], [200, message({ findings: 'none' })]]) {
+  for (const first of [[400, { error: { status: 'INVALID_ARGUMENT' } }], [200, { promptFeedback: { blockReason: 'OTHER' } }], [200, message({}, { finishReason: 'MAX_TOKENS' })], [200, message({ findings: 'none' })]]) {
     const { sent, send } = service(first, good);
-    await assert.rejects(read(change, 'k', { send, pause: 0 }));
+    await assert.rejects(read(change, 'k', { send }));
     assert.equal(sent.length, 1);
   }
+  const busy = service([429, {}], [429, {}], [429, {}]);
+  await assert.rejects(read(change, 'k', { send: busy.send }));
+  assert.equal(busy.sent.length, 3);
 });
 
 test('checks the form of the answer', () => {

@@ -16,7 +16,7 @@ async function run(world) {
   const folder = mkdtempSync(join(tmpdir(), 'bot-')), log = join(folder, 'log'), input = join(folder, 'event'), fake = join(folder, 'fake.mjs');
   const { action = 'opened', sender = 'stranger', key = 'the key', label, comments = [], statuses = [], text = patch, gemini = [200, said([])], pull = {}, others = [] } = world;
   writeFileSync(log, '');
-  writeFileSync(input, JSON.stringify({ action, label: label && { name: label }, sender: { login: sender }, repository: { owner: { login: 'owner' } }, pull_request: { number: 7, head: { sha: 'abcdef0123' } } }));
+  writeFileSync(input, JSON.stringify({ action, label: label && { name: label }, sender: { login: sender }, pull_request: { number: 7, head: { sha: 'abcdef0123' } } }));
   const answers = {
     files: [{ filename: docs, status: 'modified', additions: 1, deletions: 1, changes: 2, patch: text }], tree: { tree: [{ path: docs, mode: '100644', size: 9 }] }, comments, statuses, others,
     pull: { head: { sha: 'abcdef0123' }, changed_files: 1, title: 'Slower', body, draft: false, user: { login: 'stranger' }, ...pull },
@@ -56,12 +56,12 @@ test('an ordinary change is read once', async () => {
   assert.equal((await run({ comments: [{ id: 1, body: first.comment, user: { login: 'stranger' } }] })).asked, 1);
 });
 
-test('what the AI finds holds the change until the owner allows it', async () => {
+test('what the AI finds holds the change until the maintainer allows it', async () => {
   const held = await run({ gemini: [200, said([harm])] }), comments = [{ id: 1, body: held.comment, user: { login: 'github-actions[bot]' } }];
   assert.equal(held.state, 'pending');
   assert.ok(held.comment.includes('It hides something.'));
   assert.equal((await run({ action: 'labeled', label: 'bot-ok', sender: 'stranger', comments })).state, 'pending');
-  assert.equal((await run({ action: 'labeled', label: 'bot-ok', sender: 'owner', comments })).state, 'success');
+  assert.equal((await run({ action: 'labeled', label: 'bot-ok', sender: 'ashishnanda19', comments })).state, 'success');
 });
 
 test('no answer is never a yes', async () => {

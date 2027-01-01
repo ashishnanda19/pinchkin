@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
-const releases = "https://github.com/ashishnanda19/pinchkin/releases/download";
+const releases = "https://github.com/pinchkin/pinchkin/releases/download";
 const bundle = "local.notchstage.app";
 // The same public key as in the app (Packages/Updates/Sources/Updates/UpdateFeed.swift).
 const key = "PQSDZpaQy/vZaLzl0Y58VkkK8sxTR8XGTfGhxOtfUJ4=";

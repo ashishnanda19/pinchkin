@@ -3,8 +3,8 @@
 Thank you for helping. Bug reports, ideas, design feedback and code are all welcome.
 
 ## Ask or suggest something
-- **Question or idea:** open a [discussion](https://github.com/ashishnanda19/pinchkin/discussions).
-- **Bug:** open an [issue](https://github.com/ashishnanda19/pinchkin/issues/new/choose) with your macOS version, your Mac, and the steps.
+- **Question or idea:** open a [discussion](https://github.com/pinchkin/pinchkin/discussions).
+- **Bug:** open an [issue](https://github.com/pinchkin/pinchkin/issues/new/choose) with your macOS version, your Mac, and the steps.
 - **Security problem:** please do not open an issue. See [SECURITY.md](SECURITY.md).
 
 For anything larger than a small fix, talk about it first. It saves you work if the idea does not fit.
@@ -13,7 +13,7 @@ For anything larger than a small fix, talk about it first. It saves you work if 
 You need an Apple silicon Mac with macOS 27 and Xcode 27.3.
 
 ```sh
-git clone https://github.com/ashishnanda19/pinchkin.git
+git clone https://github.com/pinchkin/pinchkin.git
 cd pinchkin
 xcodebuild -project NotchStage.xcodeproj -scheme NotchStage -configuration Debug -derivedDataPath DerivedData build
 open DerivedData/Build/Products/Debug/Pinchkin.app

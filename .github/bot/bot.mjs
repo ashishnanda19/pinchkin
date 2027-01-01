@@ -5,7 +5,7 @@
 // giving the label "bot-ok". That counts for the commit it was given to, and not for anything pushed later.
 import { readFileSync } from 'node:fs';
 import { asFindings, LONGEST, question, read } from './reader.mjs';
-import { allowsNow, recall, remember, report } from './report.mjs';
+import { allowsNow, MAINTAINER, recall, remember, report } from './report.mjs';
 import { inspect } from './rules.mjs';
 
 const LABEL = 'bot-ok', ALLOWED = 'bot: allowed by the maintainer', MARK = '<!-- pinchkin-bot -->';
@@ -44,7 +44,7 @@ async function opinion({ pull, files, findings, allowed, before }) {
   const held = what => ({ findings: [{ level: 'look', what }], memory: before });
   if (question({ title: pull.title, body: pull.body, files }).length > LONGEST) return held('is too long to be read by the AI');
   if (before.count >= READINGS) return held(`was read by the AI ${READINGS} times already, and has changed since`);
-  const day = Date.now() - 24 * 3600 * 1000, others = (await api('GET', 'pulls?state=all&sort=created&direction=desc&per_page=50')).filter(({ created_at, user }) => Date.parse(created_at) > day && user?.login !== event.repository.owner.login);
+  const day = Date.now() - 24 * 3600 * 1000, others = (await api('GET', 'pulls?state=all&sort=created&direction=desc&per_page=50')).filter(({ created_at, user }) => Date.parse(created_at) > day && user?.login !== MAINTAINER);
   if (others.length > CHANGES_A_DAY) return held('came on a day with very many others, so the AI has not read it');
   try {
     const answer = await read({ title: pull.title, body: pull.body, files }, key);

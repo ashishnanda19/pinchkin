@@ -7,12 +7,12 @@
 Music with moving lyrics, a shelf for files, Claude and ChatGPT, and a dozen live tools.<br>
 Native, quiet, open source.
 
-[![Latest version](https://img.shields.io/github/v/release/ashishnanda19/pinchkin?label=version&color=9E95EE)](https://github.com/ashishnanda19/pinchkin/releases/latest)
-[![Tests](https://img.shields.io/github/actions/workflow/status/ashishnanda19/pinchkin/tests.yml?branch=main&label=tests)](https://github.com/ashishnanda19/pinchkin/actions/workflows/tests.yml)
+[![Latest version](https://img.shields.io/github/v/release/pinchkin/pinchkin?label=version&color=9E95EE)](https://github.com/pinchkin/pinchkin/releases/latest)
+[![Tests](https://img.shields.io/github/actions/workflow/status/pinchkin/pinchkin/tests.yml?branch=main&label=tests)](https://github.com/pinchkin/pinchkin/actions/workflows/tests.yml)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-9E95EE)](LICENSE)
 ![macOS 27](https://img.shields.io/badge/macOS-27%2B-black)
 
-[Install](#install) · [What it does](#what-it-does) · [Privacy](#privacy) · [Contribute](#contribute) · [Discussions](https://github.com/ashishnanda19/pinchkin/discussions)
+[Install](#install) · [What it does](#what-it-does) · [Privacy](#privacy) · [Contribute](#contribute) · [Discussions](https://github.com/pinchkin/pinchkin/discussions)
 
 <img src="docs/images/stage.jpg" alt="The Music Stage: a cover on the left and large lyrics on the right, in the colours of the cover" width="860">
 
@@ -21,7 +21,7 @@ Native, quiet, open source.
 ## Install
 
 ```sh
-brew install --cask ashishnanda19/pinchkin/pinchkin
+brew install --cask pinchkin/pinchkin/pinchkin
 ```
 
 You need an Apple silicon Mac with **macOS 27**. On a Mac without a notch, Pinchkin draws a small pill at the top of the screen.
@@ -29,7 +29,7 @@ You need an Apple silicon Mac with **macOS 27**. On a Mac without a notch, Pinch
 <details>
 <summary><b>Other ways to install</b></summary>
 
-**Disk image:** download `Pinchkin-VERSION.dmg` from the [latest release](https://github.com/ashishnanda19/pinchkin/releases/latest), open it, and drag Pinchkin to Applications.
+**Disk image:** download `Pinchkin-VERSION.dmg` from the [latest release](https://github.com/pinchkin/pinchkin/releases/latest), open it, and drag Pinchkin to Applications.
 
 **npm:** `npx pinchkin@latest install`. It installs the app only if the signature of the release is right.
 
@@ -110,7 +110,7 @@ Every permission is optional and only asked for when you turn on what needs it. 
 
 Ideas, bug reports, design and code are welcome, from a first pull request to a whole new tool.
 
-- [Discussions](https://github.com/ashishnanda19/pinchkin/discussions) for questions and ideas
+- [Discussions](https://github.com/pinchkin/pinchkin/discussions) for questions and ideas
 - [CONTRIBUTING.md](CONTRIBUTING.md) to build, test and send a change
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how it is made, and the traps we already fell into
 

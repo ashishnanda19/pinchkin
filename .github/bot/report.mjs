@@ -1,8 +1,9 @@
 // Turns what was found into the status and the comment.
 import { check } from './reader.mjs';
 
-/** Only the owner of the repository can allow what the bot holds back. */
-export const allowsNow = (event, label) => event.action === 'labeled' && event.label?.name === label && event.sender?.login === event.repository?.owner?.login;
+/** Only this person can allow what the bot holds back. By name, because the repository belongs to an organization. */
+export const MAINTAINER = 'ashishnanda19';
+export const allowsNow = (event, label) => event.action === 'labeled' && event.label?.name === label && event.sender?.login === MAINTAINER;
 
 /** Names of files come from strangers. They must not be able to mention people, make links or end the code mark. */
 const safe = path => '`' + path.replace(/[`\r\n\u0000-\u001f\u202A-\u202E\u2066-\u2069]/g, '?').slice(0, 160) + '`';

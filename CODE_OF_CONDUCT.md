@@ -16,6 +16,6 @@ Pinchkin is a friendly place for everyone, whatever their experience, background
 ## What happens
 The maintainer may edit or remove comments, commits, issues and pull requests that break these rules, and may block people for a while or for good. Harmful code is reported to GitHub.
 
-Saw something? Use "Report content" in the menu of the comment, or write privately through the [security form](https://github.com/ashishnanda19/pinchkin/security/advisories/new). Reports are treated in confidence.
+Saw something? Use "Report content" in the menu of the comment, or write privately through the [security form](https://github.com/pinchkin/pinchkin/security/advisories/new). Reports are treated in confidence.
 
 These rules count in this repository, its discussions, and wherever someone speaks for Pinchkin.

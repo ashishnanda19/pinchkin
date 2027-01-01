@@ -10,7 +10,7 @@
 cd "${0:A:h:h}" || exit 1
 set -e -o pipefail
 version=$1; notes=$2
-REPO=ashishnanda19/pinchkin; TAP=ashishnanda19/homebrew-pinchkin
+REPO=pinchkin/pinchkin; TAP=pinchkin/homebrew-pinchkin
 KEY=${KEY:-$HOME/Library/Application Support/NotchStage Release/update-key}
 fail() { echo "FAIL $1"; exit 1; }
 [[ "$version" == <->.<->.<-> && -n "$notes" ]] || { echo "usage: release.sh 0.8.0 \"What is new\""; exit 1; }

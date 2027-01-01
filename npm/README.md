@@ -1,6 +1,6 @@
 # pinchkin
 
-Installs, updates and removes [Pinchkin](https://github.com/ashishnanda19/pinchkin), an open source app that puts your music, files, AI chats and live tools into the notch of your Mac.
+Installs, updates and removes [Pinchkin](https://github.com/pinchkin/pinchkin), an open source app that puts your music, files, AI chats and live tools into the notch of your Mac.
 
 ```sh
 npx pinchkin@latest install     # installs the app, or updates it
@@ -14,4 +14,4 @@ The version of this package is the version of the app it installs. It downloads 
 
 Pinchkin is not notarized by Apple. A download in the browser or with Homebrew makes macOS ask you about that. A download by this command does not, so the check of the signature above is the only one.
 
-Do you prefer Homebrew? `brew install --cask ashishnanda19/pinchkin/pinchkin`
+Do you prefer Homebrew? `brew install --cask pinchkin/pinchkin/pinchkin`

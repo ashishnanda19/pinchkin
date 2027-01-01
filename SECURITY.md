@@ -1,7 +1,7 @@
 # Security
 
 ## Report a problem
-Please do not open a public issue. Use the [private form](https://github.com/ashishnanda19/pinchkin/security/advisories/new) instead. Write what happens, how to repeat it, and which version you use. You can expect a first answer within a week.
+Please do not open a public issue. Use the [private form](https://github.com/pinchkin/pinchkin/security/advisories/new) instead. Write what happens, how to repeat it, and which version you use. You can expect a first answer within a week.
 
 Only the newest version gets fixes.
 

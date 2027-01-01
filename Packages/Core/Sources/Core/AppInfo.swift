@@ -6,7 +6,7 @@ public enum AppInfo {
     public static let name = Bundle.main.object(forInfoDictionaryKey: "CFBundleName") as? String ?? "Pinchkin"
     public static let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"
     /// Source code, releases and questions.
-    public static let website = URL(string: "https://github.com/ashishnanda19/pinchkin")!
+    public static let website = URL(string: "https://github.com/pinchkin/pinchkin")!
     public static let logSubsystem = Bundle.main.bundleIdentifier ?? "local.notchstage"
 }
 

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { allowsNow, report } from './report.mjs';
+import { allowsNow, MAINTAINER, report } from './report.mjs';
 import { inspect, readPatch } from './rules.mjs';
 
 const body = '## What changes, and why\nThe orb turns a little slower now.\n- [x] This is my own work, or its licence allows it';
@@ -85,10 +85,10 @@ test('names of files stay text', () => {
   assert.ok(comment.includes('`a??@someone [b](http://c)?.swift`'));
 });
 
-test('only the owner can allow', () => {
-  const event = (login, name = 'bot-ok', action = 'labeled') => ({ action, label: { name }, sender: { login }, repository: { owner: { login: 'owner' } } });
-  assert.ok(allowsNow(event('owner'), 'bot-ok'));
-  for (const other of [event('stranger'), event('owner', 'bug'), event('owner', 'bot-ok', 'edited'), { action: 'labeled' }]) assert.ok(!allowsNow(other, 'bot-ok'));
+test('only the maintainer can allow', () => {
+  const event = (login, name = 'bot-ok', action = 'labeled') => ({ action, label: { name }, sender: { login }, repository: { owner: { login: 'organization' } } });
+  assert.ok(allowsNow(event(MAINTAINER), 'bot-ok'));
+  for (const other of [event('stranger'), event('organization'), event(MAINTAINER, 'bug'), event(MAINTAINER, 'bot-ok', 'edited'), { action: 'labeled' }]) assert.ok(!allowsNow(other, 'bot-ok'));
 });
 
 test('nothing in this repository would be stopped', () => {

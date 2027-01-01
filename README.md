@@ -14,7 +14,7 @@ Native, quiet, open source.
 
 [Install](#install) · [What it does](#what-it-does) · [Privacy](#privacy) · [Contribute](#contribute) · [Discussions](https://github.com/pinchkin/pinchkin/discussions)
 
-<img src="docs/images/stage.webp" alt="The Music Stage on the desktop: the cover on the left, and large words that fly in on the right as they are sung" width="860">
+<img src="docs/images/stage.avif" alt="The Music Stage on the desktop: the cover on the left, and large words that fly in on the right as they are sung" width="860">
 
 </div>
 
@@ -83,7 +83,7 @@ If you connected a coding agent under Approvals, press **Disconnect** there firs
 
 Drop files, photos, links or text on the notch, and take them out in any app. Transform shows how large the result will be before you start, and never touches your originals, except when you rename them.
 
-<div align="center"><img src="docs/images/files.webp" alt="Three pictures land on the shelf. The Transform window compresses them, and shows convert, resize, remove background, rotate, metadata, PDF, zip and rename" width="760"></div>
+<div align="center"><img src="docs/images/files.avif" alt="Three pictures land on the shelf. The Transform window compresses them, and shows convert, resize, remove background, rotate, metadata, PDF, zip and rename" width="640"></div>
 
 | | |
 |---|---|
@@ -103,7 +103,7 @@ Drop files, photos, links or text on the notch, and take them out in any app. Tr
 
 What someone sends you arrives in a wave of light and waits in a small tray, ready to drag. Send files the same way: drop them on the AirDrop button in the notch.
 
-<div align="center"><img src="docs/images/airdrop.webp" alt="A wave of light runs over the screen while two pictures arrive by AirDrop, and then lie in the tray" width="760"></div>
+<div align="center"><img src="docs/images/airdrop.avif" alt="A wave of light runs over the screen while two pictures arrive by AirDrop, and then lie in the tray" width="760"></div>
 
 ### Claude, ChatGPT and coding agents
 

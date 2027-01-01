@@ -3,6 +3,8 @@
 # Only the app is in the film, nothing else that is on the screen. Nothing is played aloud.
 # FOLDER holds `ground.jpg` for the background, `pictures/`, and for `stage` and `music` a `song.json` (title, artist, album, duration, start in seconds) with `cover.jpg`.
 # Needs the Screen Recording permission for the terminal, and a build with the probes. Set APP to choose the build.
+# For the README, twice as many pixels as points shown, and AVIF: animated WebP turns dark soft light into blocks.
+#   ffmpeg -i OUT.mp4 -an -vf "fps=30,scale=1720:-2:flags=lanczos,format=yuv420p10le" -c:v libsvtav1 -preset 4 -crf 15 -g 300 -loop 0 docs/images/stage.avif
 cd "${0:A:h:h}" || exit 1
 APP=${APP:-$PWD/DerivedData/Build/Products/Debug/Pinchkin.app}
 scene=$1; area=${4:-0,0,1800,1169}; scale=${5:-1}

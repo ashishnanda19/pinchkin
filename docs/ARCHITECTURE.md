@@ -81,3 +81,5 @@ No module imports `App`. Every user action goes through `ActionDispatcher`, whic
 - A plus sign in a `claude://` link must be written as `%2B`. `URLComponents` leaves it as it is.
 - The block of `installAudioTap` runs on a thread of its own. Make it outside an actor.
 - Never write hooks into the real `~/.claude`, `~/.codex` or `~/.gemini` from a test. Use a sample home and a socket of its own (`NOTCH_AGENT_SOCKET`).
+
+A line that only tests the bot.

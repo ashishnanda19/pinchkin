@@ -16,7 +16,7 @@ jobs:
     name: read the change
     if: github.event.action != 'labeled' || github.event.label.name == 'bot-ok'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
     steps:
       - name: The bot, from main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -27,3 +27,5 @@ jobs:
       - run: node .github/bot/bot.mjs
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          # Without it only the fixed rules are used.
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

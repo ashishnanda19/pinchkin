@@ -14,4 +14,4 @@ Only the newest version gets fixes.
 - **Coding agents:** "Connect" adds one entry to the settings file of that agent. Questions go through a socket that only your user can open.
 
 ## How `main` is protected
-Changes come in by pull request and need three things: passing tests, the yes of a [bot](CONTRIBUTING.md#the-bot) that looks for keys, hidden characters, finished programs and sensitive changes, and the maintainer's approval. The bot runs from `main`, so a pull request cannot change its own judge. Nobody can force a push. Only the maintainer's release script pushes directly. Secret scanning blocks keys from being pushed.
+Changes come in by pull request and need three things: passing tests, the yes of a [bot](CONTRIBUTING.md#the-bot) that looks for keys, hidden characters, finished programs and sensitive changes, and the maintainer's approval. The bot runs from `main`, so a pull request cannot change its own judge. Claude may read a change as well. It has no tools, can hold a change back, and can never clear what the rules found. Nobody can force a push. Only the maintainer's release script pushes directly. Secret scanning blocks keys from being pushed.

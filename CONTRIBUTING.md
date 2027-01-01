@@ -49,7 +49,7 @@ A bot reads every pull request and leaves one comment. It never runs your code. 
 - **The maintainer has to look first:** the change touches something sensitive, such as the build, the updates, a new server, another program or the deletion of files. That is often fine, and you do not have to do anything.
 - **Something has to change:** it found a key or password, invisible characters, a finished program or archive, or a link out of the repository.
 
-It works by [fixed rules](.github/bot/rules.mjs), so it is sometimes wrong. Say so in a comment, and the maintainer decides.
+It works by [fixed rules](.github/bot/rules.mjs). When the AI part is switched on, Claude also reads the title, description and changed lines, which are sent to Anthropic for that, and points out possible harm and mistakes. Its comment says when that happened. Both can be wrong. Say so in a comment, and the maintainer decides.
 
 ## House rules for the code
 - **Original work only.** Do not copy code, pictures or sounds from other apps.

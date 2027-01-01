@@ -4,10 +4,13 @@
 // The result is the status "bot" on the newest commit, which main requires. The maintainer allows what was held back by
 // giving the label "bot-ok". That counts for the commit it was given to, and not for anything pushed later.
 import { readFileSync } from 'node:fs';
+import { asFindings, LONGEST, question, read } from './reader.mjs';
+import { allowsNow, recall, remember, report } from './report.mjs';
 import { inspect } from './rules.mjs';
-import { allowsNow, report } from './report.mjs';
 
 const LABEL = 'bot-ok', ALLOWED = 'bot: allowed by the maintainer', MARK = '<!-- pinchkin-bot -->';
+/** Every reading costs the maintainer money, and anyone can open a pull request. */
+const READINGS = 4, CHANGES_A_DAY = 10;
 const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
 const repo = process.env.GITHUB_REPOSITORY, { number } = event.pull_request, sha = event.pull_request.head.sha;
 const page = `${process.env.GITHUB_SERVER_URL}/${repo}/actions/runs/${process.env.GITHUB_RUN_ID}`;
@@ -32,6 +35,26 @@ async function all(path) {
 
 const status = (state, description, context = 'bot') => api('POST', `statuses/${sha}`, { state, context, description: description.slice(0, 140), target_url: page });
 
+/** What Claude says to this commit, and what has to be remembered for the next run. */
+async function opinion({ pull, files, findings, allowed, before }) {
+  const key = process.env.ANTHROPIC_API_KEY, none = { findings: [], memory: before };
+  if (before.sha === sha) return { findings: asFindings(before.answer, files), memory: before };
+  // Without a key there are only the rules. A draft is not finished, and what was stopped or allowed needs no second opinion.
+  if (!key || pull.draft || allowed || pull.user.login === 'dependabot[bot]' || findings.some(({ level }) => level === 'stop')) return none;
+  const held = what => ({ findings: [{ level: 'look', what }], memory: before });
+  if (question({ title: pull.title, body: pull.body, files }).length > LONGEST) return held('is too long to be read by the AI');
+  if (before.count >= READINGS) return held(`was read by the AI ${READINGS} times already, and has changed since`);
+  const day = Date.now() - 24 * 3600 * 1000, others = (await api('GET', 'pulls?state=all&sort=created&direction=desc&per_page=50')).filter(({ created_at, user }) => Date.parse(created_at) > day && user?.login !== event.repository.owner.login);
+  if (others.length > CHANGES_A_DAY) return held('came on a day with very many others, so the AI has not read it');
+  try {
+    const answer = await read({ title: pull.title, body: pull.body, files }, key);
+    return { findings: asFindings(answer, files), memory: { sha, count: before.count + 1, answer } };
+  } catch (error) {
+    console.error(error.message);
+    return { ...held('could not be read by the AI this time'), memory: { ...before, count: before.count + 1 } };
+  }
+}
+
 async function run() {
   await status('pending', 'Reading the change');
   if (event.action === 'labeled') {
@@ -49,10 +72,12 @@ async function run() {
 
   const findings = inspect({ files, count: now.changed_files, modes, body: now.body ?? '' });
   const allowed = (await all(`commits/${sha}/statuses`)).some(({ context, state, creator }) => context === ALLOWED && state === 'success' && creator?.login === 'github-actions[bot]');
-  const { state, description, comment } = report(findings, { allowed, sha, label: LABEL, rules: `${process.env.GITHUB_SERVER_URL}/${repo}/blob/main/.github/bot/rules.mjs` });
-
   const mine = (await all(`issues/${number}/comments`)).find(({ body, user }) => user?.login === 'github-actions[bot]' && body.startsWith(MARK));
-  const text = { body: `${MARK}\n${comment}` };
+  const { findings: more, memory } = await opinion({ pull: now, files, findings, allowed, before: recall(mine?.body) });
+  findings.push(...more);
+  const { state, description, comment } = report(findings, { read: memory.sha === sha, allowed, sha, label: LABEL, rules: `${process.env.GITHUB_SERVER_URL}/${repo}/blob/main/.github/bot/rules.mjs` });
+
+  const text = { body: `${MARK}\n${remember(memory)}\n${comment}` };
   await (mine ? api('PATCH', `issues/comments/${mine.id}`, text) : api('POST', `issues/${number}/comments`, text));
   await status(state, description);
   console.log(`${state}: ${description}`);

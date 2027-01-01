@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSAudioCaptureUsageDescription</key>
+	<string>Gives each app its own volume. The sound goes straight to your speakers. Nothing is recorded or kept.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Writes down what you say while the microphone button in the notch is on. This happens on your Mac. No sound is kept or sent.</string>
+</dict>
+</plist>

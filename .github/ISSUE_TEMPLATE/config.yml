@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and talk
+    url: https://github.com/ashishnanda19/pinchkin/discussions
+    about: Ask, show what you made, or think out loud
+  - name: Security problem
+    url: https://github.com/ashishnanda19/pinchkin/security/advisories/new
+    about: Report it privately

@@ -1,0 +1,19 @@
+{
+  "name": "pinchkin",
+  "version": "0.7.1",
+  "description": "Installs, updates and removes Pinchkin, an open source app that puts music, files, AI chats and live tools into the notch of your Mac",
+  "keywords": ["macos", "notch", "menubar", "music", "lyrics", "airdrop", "swift", "swiftui"],
+  "homepage": "https://github.com/ashishnanda19/pinchkin#readme",
+  "bugs": "https://github.com/ashishnanda19/pinchkin/issues",
+  "repository": { "type": "git", "url": "git+https://github.com/ashishnanda19/pinchkin.git", "directory": "npm" },
+  "license": "MIT",
+  "author": "Ashish Kumar Nanda (https://github.com/ashishnanda19)",
+  "type": "module",
+  "bin": { "pinchkin": "bin/pinchkin.js" },
+  "files": ["bin", "README.md", "LICENSE"],
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" },
+  "os": ["darwin"],
+  "cpu": ["arm64"],
+  "publishConfig": { "access": "public" }
+}

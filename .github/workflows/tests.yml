@@ -1,0 +1,30 @@
+name: Tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+# Code of strangers runs here, so it gets nothing but a copy of the repository.
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  tests:
+    name: tests
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Newest Xcode 27
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode_27.[0-9].app | sort -V | tail -1)" && xcodebuild -version
+      - name: npm package
+        run: npm --prefix npm test
+      - name: Unit tests
+        run: scripts/test.sh
+      - name: Build the app
+        run: |
+          set -o pipefail
+          xcodebuild -project NotchStage.xcodeproj -scheme NotchStage -configuration Release -derivedDataPath DerivedData build | grep -E "error:|BUILD"

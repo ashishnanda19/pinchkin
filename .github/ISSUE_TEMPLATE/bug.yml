@@ -1,0 +1,34 @@
+name: Something is broken
+description: Tell us what went wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to see it again
+      placeholder: |
+        1. Open the notch
+        2. ...
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Pinchkin version
+      description: Settings > About
+    validations: { required: true }
+  - type: input
+    id: mac
+    attributes:
+      label: Your Mac and macOS version
+      placeholder: MacBook Pro 14" M3 Pro, macOS 27.2.1
+    validations: { required: true }
+  - type: textarea
+    id: more
+    attributes:
+      label: Pictures or anything else
+      description: Look at pictures before you attach them. They are public.

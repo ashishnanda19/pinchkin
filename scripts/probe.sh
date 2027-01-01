@@ -5,6 +5,7 @@
 # The `music` modes use the real player, Music or Spotify, whichever is active. `music` and `music-stage` only read it; the second also shows its song and lyrics on the Stage. `music-controls` plays, pauses, skips and seeks in it, then puts it back.
 # `chat` asks the real Claude and ChatGPT one short question each, which counts against the plans of the user.
 # GROUND=1 puts a plain ground behind everything, for pictures that others may see.
+# FILM=FOLDER takes the pictures with only our windows in them, over the `ground.jpg` of that folder (see film.sh).
 # LENS=1 turns the bending glass on for this run. The app then starts from this shell and uses the
 # terminal's Screen Recording permission, because every new build loses the app's own.
 cd "${0:A:h:h}" || exit 1
@@ -34,12 +35,18 @@ stageArgs=(-stage.mode $STAGE)
 if [[ -n "$LENS" ]]; then
   NOTCH_PROBE_LOG=$LOG NOTCH_PROBE_MODE=${1:-behaviour} "$APP/Contents/MacOS/Pinchkin" -notch.bendingGlass YES $stageArgs >/dev/null 2>&1 &!
 else
-  open -n -g ${GROUND:+--env} ${GROUND:+NOTCH_PROBE_GROUND=1} --env NOTCH_PROBE_LOG=$LOG --env NOTCH_PROBE_MODE=${1:-behaviour} $APP --args -notch.bendingGlass NO $stageArgs
+  if [[ -n "$FILM" ]]; then
+    film=$(mktemp -d); cp -R "$FILM/" $film; swiftc -swift-version 5 -parse-as-library -o $film/capture scripts/film/main.swift || exit 1
+    [[ "$1" == notices ]] || stageArgs+=(-tools.notices NO)
+  fi
+  open -n -g ${FILM:+--env} ${FILM:+NOTCH_FILM=$film} ${GROUND:+--env} ${GROUND:+NOTCH_PROBE_GROUND=1} --env NOTCH_PROBE_LOG=$LOG --env NOTCH_PROBE_MODE=${1:-behaviour} $APP --args -notch.bendingGlass NO $stageArgs
 fi
 # macOS keeps the wallpaper of every Space in this file. The Stage must never change it.
 WALLPAPER="$HOME/Library/Application Support/com.apple.wallpaper/Store/Index.plist"
 before=$(shasum "$WALLPAPER" 2>/dev/null)
 typeset -A shot
+# Only a part of the screen: take X,Y,W,H OUT.png
+take() { if [[ -n "$FILM" ]]; then $film/capture $(pgrep -f "$APP/Contents/MacOS/Pinchkin" | head -1) "$2" $1 2 >/dev/null; else screencapture -x -R $1 "$2"; fi }
 # The drift probe plays for up to four minutes.
 for _ in {1..$([[ "$1" == music-drift ]] && echo 2600 || echo 1800)}; do
   grep '^SHOT' $LOG | sed 's/^SHOT //' | while read -r name; do
@@ -51,11 +58,11 @@ for _ in {1..$([[ "$1" == music-drift ]] && echo 2600 || echo 1800)}; do
     fi
     # The tray lies on the right of the screen, and the Transform window hangs below the notch.
     if [[ "$1" == files ]]; then
-      screencapture -x -R $(case "$name" in tray*) echo 1480,100,320,360;; menu*) echo 560,0,900,760;; transform*) echo 600,0,600,690;; *) echo 580,0,640,290;; esac) "$OUT/files-${name// /-}.png"; continue
+      take $(case "$name" in tray*) echo 1480,100,320,360;; menu*) echo 560,0,900,760;; transform*) echo 600,0,600,690;; *) echo 580,0,640,290;; esac) "$OUT/files-${name// /-}.png"; continue
     fi
     # These two are about the whole screen.
-    if [[ "$1" == arrival || "$1" == player ]]; then screencapture -x "$OUT/$1-${name// /-}.png"; continue; fi
-    screencapture -x -R 580,0,640,$(case "$1" in shelf) echo 300;; tools|widgets|first|notices|chat) echo 440;; *) echo 190;; esac) "$OUT/${name// /-}.png"
+    if [[ "$1" == arrival || "$1" == player ]]; then if [[ -n "$FILM" ]]; then take 0,0,1800,1169 "$OUT/$1-${name// /-}.png"; else screencapture -x "$OUT/$1-${name// /-}.png"; fi; continue; fi
+    take 580,0,640,$(case "$1" in shelf) echo 300;; tools|widgets|first|notices|chat) echo 440;; *) echo 190;; esac) "$OUT/${name// /-}.png"
   done
   grep '^RUN' $LOG | while read -r _ mode seconds; do
     [[ -n "${shot[run-$mode]}" ]] && continue

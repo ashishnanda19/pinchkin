@@ -223,9 +223,11 @@ extension NotchCoordinator {
             show(tab)
             if tab == .tools { tools.perform(.show(tool)) }
             await pause(1)
+            if tab == .today { await shot("calendar") }
             let wasOpen = target.controller.state == .expanded, helper = ask()
             for _ in 0..<150 where tools.agents.waiting == 0 { await pause(0.02) }
             await pause(0.5)
+            if tab == .today { await shot("question") }
             let name = tool?.rawValue ?? "\(tab)"
             check("an open panel turns from \(name) to the question by itself", wasOpen && tabs.selected == .tools && tools.open == .agents)
             await settle(helper)

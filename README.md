@@ -14,7 +14,7 @@ Native, quiet, open source.
 
 [Install](#install) · [What it does](#what-it-does) · [Privacy](#privacy) · [Contribute](#contribute) · [Discussions](https://github.com/pinchkin/pinchkin/discussions)
 
-<img src="docs/images/stage.jpg" alt="The Music Stage: a cover on the left and large lyrics on the right, in the colours of the cover" width="860">
+<img src="docs/images/stage.webp" alt="The Music Stage on the desktop: the cover on the left, and large words that fly in on the right as they are sung" width="860">
 
 </div>
 
@@ -62,28 +62,129 @@ If you connected a coding agent under Approvals, press **Disconnect** there firs
 
 ## What it does
 
+[Music](#music) · [Files](#files) · [AirDrop](#airdrop) · [Claude, ChatGPT and coding agents](#claude-chatgpt-and-coding-agents) · [Live tools](#live-tools) · [Your day](#your-day)
+
+### Music
+
 <table>
 <tr>
-<td width="50%"><img src="docs/images/music.png" alt="The notch with a song, its timeline and the volume"></td>
-<td width="50%"><img src="docs/images/files.png" alt="The notch with files on the shelf"></td>
+<td width="50%"><img src="docs/images/music.webp" alt="The notch with a song, its timeline and the volume"></td>
+<td width="50%"><img src="docs/images/player.webp" alt="The small player on the desktop"></td>
 </tr>
 <tr>
-<td><b>Music</b><br>Apple Music and Spotify, with timeline, volume and lyrics. On the desktop, the <b>Music Stage</b> shows the words as they are sung, also on the lock screen.</td>
-<td><b>Files</b><br>Drop files on the notch and take them out anywhere. Rename, compress, convert, read text from pictures, or send them by AirDrop.</td>
-</tr>
-<tr>
-<td><img src="docs/images/chat.png" alt="A conversation with Claude in the notch"></td>
-<td><img src="docs/images/tools.png" alt="The notch with all its tools"></td>
-</tr>
-<tr>
-<td><b>Claude and ChatGPT</b><br>Ask by typing or by voice. They run through their own apps on your Mac, with your own account. No API key.</td>
-<td><b>Tools</b><br>System load, clipboard, calls, prompter, weather, markets, converter, quick apps, and a volume for each app.</td>
+<td><b>In the notch</b><br>Apple Music and Spotify, with cover, timeline, volume and controls. Press the cover to open the player.</td>
+<td><b>Small player</b><br>Floats where you put it, and can stay on the lock screen.</td>
 </tr>
 </table>
 
-**And also:** your calendar and battery, a wave of light when AirDrop brings something, notifications at the notch, and approvals for Claude Code, Codex and Antigravity without leaving what you do.
+**The Music Stage** turns your desktop into the song, as in the film above: words fly in as they are sung, and the light takes its colours from the cover. It also runs on the lock screen. Choose the displays, how strong the light is, and whether cover or lyrics show.
 
-<div align="center"><img src="docs/images/airdrop.gif" alt="A wave of light runs over the screen while a picture arrives by AirDrop, then the picture lies in the tray" width="700"></div>
+### Files
+
+Drop files, photos, links or text on the notch, and take them out in any app. Transform shows how large the result will be before you start, and never touches your originals, except when you rename them.
+
+<div align="center"><img src="docs/images/files.webp" alt="Three pictures land on the shelf. The Transform window compresses them, and shows convert, resize, remove background, rotate, metadata, PDF, zip and rename" width="760"></div>
+
+| | |
+|---|---|
+| **Compress** | By quality, or to a size such as "under 10 MB" |
+| **Convert** | Pictures to PNG, JPG, TIFF or HEIC, and films to MP4 |
+| **Resize** | To 640, 1080, 1600, 2048 or 3840 pixels |
+| **Remove background** | Cuts out the subject, on your Mac |
+| **Rotate** | Turn and mirror |
+| **Remove metadata** | Place, date and camera |
+| **Combine into PDF** | Each page as its picture, A4 or US Letter |
+| **Zip** | One archive for all |
+| **Rename** | Many at once: numbered, replace, or add |
+| **Extract text, scan codes** | Reads words and QR codes in pictures |
+| **And** | Share, Quick Look, Open With, move, save, undo, and presets of your own |
+
+### AirDrop
+
+What someone sends you arrives in a wave of light and waits in a small tray, ready to drag. Send files the same way: drop them on the AirDrop button in the notch.
+
+<div align="center"><img src="docs/images/airdrop.webp" alt="A wave of light runs over the screen while two pictures arrive by AirDrop, and then lie in the tray" width="760"></div>
+
+### Claude, ChatGPT and coding agents
+
+<table>
+<tr>
+<td width="50%"><img src="docs/images/chat.webp" alt="A question to Claude in the notch"></td>
+<td width="50%"><img src="docs/images/chatgpt.webp" alt="An answer of ChatGPT in the notch"></td>
+</tr>
+<tr>
+<td><b>Claude</b><br>By typing or by voice. It runs through its own app on your Mac, with your own account. No API key.</td>
+<td><b>ChatGPT</b><br>The same, one click away. Each keeps its own conversation.</td>
+</tr>
+<tr>
+<td><img src="docs/images/approvals.webp" alt="A coding agent asks in the notch whether it may run a command"></td>
+<td><img src="docs/images/limits.webp" alt="How much is left of three plans"></td>
+</tr>
+<tr>
+<td><b>Approvals</b><br>Claude Code, Codex and Antigravity ask in the notch. Allow or deny without leaving what you do.</td>
+<td><b>Limits</b><br>How much is left of your Claude, Codex and Antigravity plans, and when they start again.</td>
+</tr>
+</table>
+
+### Live tools
+
+<table>
+<tr>
+<td width="50%"><img src="docs/images/tools.webp" alt="All tools side by side in the notch"></td>
+<td width="50%"><img src="docs/images/system.webp" alt="Processor, graphics, memory, disk and network"></td>
+</tr>
+<tr>
+<td><b>Everything at a glance</b><br>Each tile opens its tool.</td>
+<td><b>System</b><br>Processor, graphics, memory, disk and network.</td>
+</tr>
+<tr>
+<td><img src="docs/images/weather.webp" alt="The weather for the next hours and days"></td>
+<td><img src="docs/images/markets.webp" alt="Prices of a share, a currency, gold and Bitcoin"></td>
+</tr>
+<tr>
+<td><b>Weather</b><br>Hours and days for the place you choose. Pin it to the closed notch.</td>
+<td><b>Markets</b><br>Shares, currencies, coins and commodities. Pin one to the closed notch.</td>
+</tr>
+<tr>
+<td><img src="docs/images/clipboard.webp" alt="Copied texts, pictures, colours and links"></td>
+<td><img src="docs/images/sound.webp" alt="A volume for each app"></td>
+</tr>
+<tr>
+<td><b>Clipboard</b><br>What you copied, one click from being copied again. Kept in memory only, never on disk.</td>
+<td><b>App volume</b><br>A volume for each app that plays.</td>
+</tr>
+<tr>
+<td><img src="docs/images/converter.webp" alt="A picture became HEIC and a film became MP4"></td>
+<td><img src="docs/images/apps.webp" alt="Favourite apps and a search for all others"></td>
+</tr>
+<tr>
+<td><b>Converter</b><br>Pictures on the shelf to PNG, JPG, TIFF or HEIC and films to MP4 with one click.</td>
+<td><b>Quick apps</b><br>Your favourites one click away, and a search for the rest.</td>
+</tr>
+</table>
+
+### Your day
+
+<table>
+<tr>
+<td width="50%"><img src="docs/images/notices.webp" alt="A message at the notch"></td>
+<td width="50%"><img src="docs/images/calls.webp" alt="Which app is listening, and the next meeting"></td>
+</tr>
+<tr>
+<td><b>Notifications</b><br>Messages, calls and reminders come out of the notch, with their buttons.</td>
+<td><b>Calls</b><br>Sees which app uses your microphone. Mute, leave, or join the next meeting.</td>
+</tr>
+<tr>
+<td><img src="docs/images/calendar.webp" alt="The calendar in the notch"></td>
+<td><img src="docs/images/prompter.webp" alt="A text that moves along below the camera"></td>
+</tr>
+<tr>
+<td><b>Calendar and battery</b><br>Your day on one line, and what comes next. The battery is always in the corner.</td>
+<td><b>Prompter</b><br>Your text runs right below the camera, at your speed. Type it or dictate it.</td>
+</tr>
+</table>
+
+Also: a pill for Macs without a notch, out of the way in full screen, a shortcut for Claude (Control-Option-C), and VoiceOver everywhere.
 
 ### Claude and ChatGPT, and what they cost
 
@@ -118,6 +219,6 @@ Every contribution comes as a pull request, and needs passing tests, the yes of 
 
 ## Licence and thanks
 
-[MIT](LICENSE). Pinchkin includes [mediaremote-adapter](https://github.com/ungive/mediaremote-adapter) (BSD 3-Clause), and uses lyrics from [LRCLIB](https://lrclib.net) and weather data from [Open-Meteo](https://open-meteo.com) (CC BY 4.0).
+[MIT](LICENSE). Pinchkin includes [mediaremote-adapter](https://github.com/ungive/mediaremote-adapter) (BSD 3-Clause), and uses lyrics from [LRCLIB](https://lrclib.net) and weather data from [Open-Meteo](https://open-meteo.com) (CC BY 4.0). The winter scene in the pictures was painted by Frederik Marinus Kruseman (1816 to 1882) and is in the public domain.
 
 Pinchkin is an independent project. Apple, AirDrop, Claude, ChatGPT, Spotify, Yahoo and all other names and logos belong to their owners, who have nothing to do with it. Lyrics belong to their authors.

@@ -183,6 +183,12 @@ extension StageCoordinator {
     }
 
     /// Photographs the Stage with the song that is playing now. Changes nothing in the player.
+    /// Runs although windows of other apps cover it.
+    public func probeUncovered() {
+        ignoresCovering = true
+        updateRunningForProbe()
+    }
+
     public func runLiveProbe(write: @escaping (String) -> Void) async {
         ignoresCovering = true
         try? await Task.sleep(for: .seconds(1.2))

@@ -95,7 +95,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     let lyrics = LyricsStore(provider: LRCLIBProvider(
         userAgent: "\(AppInfo.name)/\(AppInfo.version) (\(AppInfo.website.absoluteString))", cacheFolder: URL.cachesDirectory.appending(path: "\(AppInfo.logSubsystem)/lyrics")))
     // A Mac without a battery is always plugged in.
-    fileprivate lazy var stage = StageCoordinator(store: store, settings: settings, isPluggedIn: { [battery] in battery.state?.isPluggedIn ?? true }) { [lyrics] track in
+    private(set) lazy var stage = StageCoordinator(store: store, settings: settings, isPluggedIn: { [battery] in battery.state?.isPluggedIn ?? true }) { [lyrics] track in
         #if DEBUG
         // The sample tracks of the probes have invented lyrics.
         let samples = SampleLyrics.lines(for: track)
@@ -281,6 +281,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let mode = environment["NOTCH_PROBE_MODE"]
         // This one has no adapter, like a macOS version on which detection fails.
         if mode == "welcome-broken" { return LivePlayerProvider(files: AdapterFiles(script: missing, framework: missing, testClient: missing)) }
+        if mode?.hasPrefix("film") == true, let player = filmPlayer { return player }
         if environment["NOTCH_PROBE_LOG"] != nil, mode?.hasPrefix("music") != true { return ["welcome-empty", "first"].contains(mode) ? MockNowPlayingProvider(items: []) : MockNowPlayingProvider() }
         #endif
         return LivePlayerProvider(files: AdapterFiles(bundle: .main) ?? AdapterFiles(script: missing, framework: missing, testClient: missing))
@@ -330,6 +331,7 @@ extension AppDelegate {
     }
 
     private static var probeGround: ProbeGround?
+    private static var filmed: NSWindow?
 
     /// `scripts/probe.sh` sets these variables.
     fileprivate func runProbeIfAsked(frontmostAtLaunch: pid_t?) {
@@ -340,6 +342,7 @@ extension AppDelegate {
         NSEvent.addLocalMonitorForEvents(matching: [.leftMouseDown, .leftMouseUp, .leftMouseDragged, .rightMouseDown, .mouseMoved, .mouseEntered, .mouseExited]) { _ in nil }
         // For pictures that may be shown to others.
         if environment["NOTCH_PROBE_GROUND"] != nil { Self.probeGround = ProbeGround() }
+        Self.filmed = Self.filmGround()
         let log = URL(filePath: path)
         let write: (String) -> Void = { line in
             guard let handle = try? FileHandle(forWritingTo: log) else { return }
@@ -371,6 +374,11 @@ extension AppDelegate {
             case "arrival":
                 guard let folder = Self.probeFolder else { return }
                 await runArrivalProbe(write: write, folder: folder.appending(path: "arrivals"))
+                try? FileManager.default.removeItem(at: folder)
+                write("DONE")
+            case let scene? where scene.hasPrefix("film-"):
+                guard let folder = Self.probeFolder else { return }
+                await runFilm(scene, write: write, folder: folder.appending(path: "arrivals"))
                 try? FileManager.default.removeItem(at: folder)
                 write("DONE")
             case "player":

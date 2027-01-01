@@ -30,6 +30,8 @@ scripts/probe.sh         # drives the built app through its states and takes pic
 scripts/probe.sh tools   # the same for the tools; the top of the script lists every mode
 ```
 
+`scripts/film.sh` films a scene for the README, and `FILM=FOLDER scripts/probe.sh tools` takes the still pictures. Both show only Pinchkin itself over a picture you choose, never your screen.
+
 The probes use sample data. Three modes touch real services: `chat` asks your Claude and ChatGPT one short question each, and `music-controls` and `music-drift` play your real music.
 
 macOS ties permissions to the signature of an app. `scripts/sign.sh --create` makes a certificate of your own, once, so that macOS does not ask again after every build. Keep it out of the repository.

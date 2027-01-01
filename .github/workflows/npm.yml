@@ -26,5 +26,8 @@ jobs:
         run: test "v$(node -p "require('./npm/package.json').version")" = "$TAG"
       - run: npm test
         working-directory: npm
-      - run: npm publish
+      - name: Publish, unless npm already has this version
         working-directory: npm
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "$(npm view "pinchkin@$version" version 2>/dev/null)" = "$version" ]; then echo "npm already has $version"; else npm publish; fi

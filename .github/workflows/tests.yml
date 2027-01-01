@@ -30,3 +30,4 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild -project NotchStage.xcodeproj -scheme NotchStage -configuration Release -derivedDataPath DerivedData build | grep -E "error:|BUILD"
+# Bot test

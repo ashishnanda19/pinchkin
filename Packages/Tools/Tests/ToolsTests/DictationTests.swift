@@ -10,13 +10,16 @@ private actor FakeSpeech: SpeechSource {
     private let problem: SpeechProblem?
     private(set) var finished = 0
     private let last: Heard?
+    /// Sound that is there before anything else, so that no test has to be quick enough to send it.
+    private let sound: Float?
 
-    init(problem: SpeechProblem? = nil, last: Heard? = nil) { (self.problem, self.last) = (problem, last) }
+    init(problem: SpeechProblem? = nil, last: Heard? = nil, sound: Float? = nil) { (self.problem, self.last, self.sound) = (problem, last, sound) }
 
     func listen() -> AsyncThrowingStream<SpeechEvent, any Error> {
         let (events, feed) = AsyncThrowingStream.makeStream(of: SpeechEvent.self)
         if let problem { feed.finish(throwing: problem) } else {
             self.feed = feed
+            if let sound { feed.yield(.level(sound)) }
             feed.yield(.listening)
         }
         return events
@@ -111,10 +114,8 @@ private actor FakeSpeech: SpeechSource {
     }
 
     @Test func theMicrophoneClosesWhenNobodySpeaks() async {
-        let source = FakeSpeech(), voice = Dictation(source: source, patience: .milliseconds(400), openSettings: {}), text = Box("")
+        let voice = Dictation(source: FakeSpeech(sound: 0.2), patience: .milliseconds(400), openSettings: {}), text = Box("")
         start(voice, text)
-        await wait { voice.isListening }
-        await source.say(.level(0.2))
         await wait { voice.target == nil }
         #expect(voice.target == nil && voice.problem == nil)
         // A muted one gives no sound at all, and that is said earlier.
